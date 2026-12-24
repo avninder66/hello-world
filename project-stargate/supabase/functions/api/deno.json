@@ -1,0 +1,8 @@
+{
+  "imports": {
+    "zod": "npm:zod@4.6.7",
+    "@anthropic-ai/sdk": "npm:@anthropic-ai/sdk@1.25.0",
+    "@anthropic-ai/sdk/helpers/zod": "npm:@anthropic-ai/sdk@1.25.0/helpers/zod",
+    "postgres": "npm:postgres@3.4.7"
+  }
+}

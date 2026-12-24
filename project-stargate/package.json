@@ -1,0 +1,33 @@
+{
+  "name": "project-stargate",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "vite web --port 5173",
+    "build": "vite build web",
+    "typecheck": "tsc --noEmit && deno check --config supabase/functions/api/deno.json supabase/functions/api/index.ts",
+    "test": "node --import tsx --test test/finance.test.ts test/xero.test.ts",
+    "test:api": "deno test -A --config supabase/functions/api/deno.json test/api.deno.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "deno": "^2.9.10",
+    "postgres": "3.4.7",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "vite": "^8.4.6",
+    "zod": "4.6.7"
+  }
+}
