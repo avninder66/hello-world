@@ -39,8 +39,16 @@ export function Invite({ token }: { token: string }) {
 
 const SignOut = () => <button type="button" className="link" onClick={() => void auth.signOut({ scope: "local" })}>Use a different login</button>;
 const Code = ({ factorId, submit }: { factorId: string; submit: string }) => <Form action={async (_, f) => {
-  const { error } = await auth.mfa.challengeAndVerify({ factorId, code: String(f.get("code")).replace(/\s/g, "") });
-  return error ? { error: error.status === 429 ? "Too many attempts. Wait a few minutes and try again." : "That code did not work. Codes change every 30 seconds, so try the next one." } : null;
+  const code = String(f.get("code")).replace(/\s/g, "");
+  for (let attempt = 0; ; attempt++) {
+    const { error } = await auth.mfa.challengeAndVerify({ factorId, code });
+    if (!error) return null;
+    // Phone networks and VPNs can change address between the two halves of this check. Asking again usually settles it.
+    if (error.code === "mfa_ip_address_mismatch" && attempt < 4) continue;
+    if (error.status === 429) return { error: "Too many attempts. Wait a few minutes and try again." };
+    if (error.code === "mfa_verification_failed") return { error: "That code did not work. Codes change every 30 seconds, so try the next one." };
+    return { error: error.code === "mfa_ip_address_mismatch" ? "Your network keeps changing address, so the code could not be checked. Switch off any VPN or try another connection." : "The code could not be checked. Try again shortly." };
+  }
 }}><label>6-digit code<input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" autoFocus required /></label><Submit busy="Checking…">{submit}</Submit></Form>;
 
 /** Everyone uses an authenticator app. The server refuses any session that has not passed this step. */

@@ -1,5 +1,5 @@
 -- Everything lives in its own schema. The browser never reads these tables: only the api function does.
-create extension if not exists pg_net;
+create extension if not exists pg_net with schema extensions;
 create extension if not exists pg_cron;
 create schema stargate;
 revoke all on schema stargate from public, anon, authenticated;
